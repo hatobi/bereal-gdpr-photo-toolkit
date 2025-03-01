@@ -4,8 +4,6 @@ When you request your data from BeReal, you receive a ZIP file containing all th
 The script `process-photos.py` automates the process of converting the images to JPEG, along with renaming and updating the EXIF data using the information from the JSON file
 
 # Prerequisites
-## OS
- Only works on Linux machines, not Windows.
 ## Request your data
 Request your data according to Article 15 GDPR by using the in app chat, go to Settings -> Help -> Contact Us -> Make a Question -> The Guide ->  Everything Else -> Contact Us. And then select: "I want a copy of my data" as topic.
 
