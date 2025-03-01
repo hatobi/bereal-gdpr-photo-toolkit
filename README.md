@@ -1,11 +1,13 @@
 # bereal-gdpr-photo-toolkit
-When you request your data from BeReal, you receive a ZIP file containing all the photos in WebP format. These files unfortunately don't contain any metadata such as when the photo was taken. This information is stored in a JSON file, which is great for processing the data but not easily human readable. 
+When you request your data from BeReal, you receive a ZIP file containing all the photos in WebP format. These files unfortunately don't contain any metadata such as when the photo was taken. This information is stored in a JSON file, which is great for processing the data but not easily human readable.
 
 The script `process-photos.py` automates the process of converting the images to JPEG, along with renaming and updating the EXIF data using the information from the JSON file
 
 # Prerequisites
 ## Request your data
-Request your data according to Article 15 GDPR by using the in app chat. You can generate a template using [datarequests.org](https://www.datarequests.org/generator/).
+Request your data according to Article 15 GDPR by using the in app chat, go to Settings -> Help -> Contact Us -> Make a Question -> The Guide ->  Everything Else -> Contact Us. And then select: "I want a copy of my data" as topic.
+
+Other option is to generate a template using [datarequests.org](https://www.datarequests.org/generator/) and send it.
 
 ## Install Python libraries
 To run this script, you'll need Python installed on your system along with the following libraries:
