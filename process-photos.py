@@ -419,31 +419,36 @@ if create_combined_images == 'yes':
 
         # Construct the new file name for the combined image
         combined_filename = f"{timestamp}_combined.webp"
-        combined_image = combine_images_with_resizing(primary_new_path, secondary_path)
-        
-        combined_image_path = output_folder_combined / (combined_filename)
-        combined_image.save(combined_image_path, 'JPEG')
-        combined_files_count += 1
 
-        logging.info(f"Combined image saved: {combined_image_path}")
+        try:
+            combined_image = combine_images_with_resizing(primary_new_path, secondary_path)
+            
+            combined_image_path = output_folder_combined / (combined_filename)
+            combined_image.save(combined_image_path, 'JPEG')
+            combined_files_count += 1
 
-        update_exif(combined_image_path, primary_taken_at, primary_location, primary_caption)
-        logging.info(f"Metadata added to combined image.")
+            logging.info(f"Combined image saved: {combined_image_path}")
 
-        image_path_str = str(combined_image_path)
-        update_iptc(image_path_str, primary_caption)
+            update_exif(combined_image_path, primary_taken_at, primary_location, primary_caption)
+            logging.info(f"Metadata added to combined image.")
 
-        if convert_to_jpeg == 'yes':
-            # Convert WebP to JPEG if necessary
-            converted_path, converted = convert_webp_to_jpg(combined_image_path)
-            update_exif(converted_path, primary_taken_at, primary_location, primary_caption)
-            logging.info(f"Metadata added to converted image.")
-            image_path_str = str(converted_path)
+            image_path_str = str(combined_image_path)
             update_iptc(image_path_str, primary_caption)
 
-            if converted_path is None:
-                logging.error(f"Failed to convert combined image to JPEG: {combined_image_path}")
-        print("")
+            if convert_to_jpeg == 'yes':
+                # Convert WebP to JPEG if necessary
+                converted_path, converted = convert_webp_to_jpg(combined_image_path)
+                update_exif(converted_path, primary_taken_at, primary_location, primary_caption)
+                logging.info(f"Metadata added to converted image.")
+                image_path_str = str(converted_path)
+                update_iptc(image_path_str, primary_caption)
+
+                if converted_path is None:
+                    logging.error(f"Failed to convert combined image to JPEG: {combined_image_path}")
+            print("")
+        except Exception as e:
+            # there was an error converting this image
+            logging.info(f"Failed to save: {combined_image_path}")
 
 # Clean up backup files
 print(STYLING['BOLD'] + "Removing backup files left behind by iptcinfo3" + STYLING["RESET"])
